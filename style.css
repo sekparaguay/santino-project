@@ -1,0 +1,73 @@
+/* Museum modern theme - dark charcoal + gold highlights */
+:root{
+  --bg:#121217;
+  --panel:#18181c;
+  --muted:#bdbbbc;
+  --gold:#d4af37;
+  --accent:#00bfa5;
+  --card:#1f1f24;
+  --glass: rgba(255,255,255,0.03);
+  --glass-2: rgba(255,255,255,0.02);
+}
+
+/* Layout */
+*{box-sizing:border-box}
+html,body,#app{height:100%; margin:0; font-family: "Inter", "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+body{background:linear-gradient(180deg,#0f0f11 0%, #151518 100%); color:#eee; -webkit-font-smoothing:antialiased}
+
+/* App grid */
+#app{display:flex; height:100vh; align-items:stretch}
+#sidebar{width:360px; padding:28px; background:linear-gradient(180deg,var(--panel), #0f0f12); border-right:1px solid rgba(255,255,255,0.03); display:flex; flex-direction:column}
+#mapwrap{flex:1; display:flex; align-items:stretch;}
+#map{flex:1}
+
+/* Branding */
+.brand h1{margin:0;font-size:20px; color:var(--gold); letter-spacing:0.6px}
+.brand .tag{margin-top:6px;font-size:12px;color:var(--muted)}
+
+/* Cards & controls */
+.card{background:linear-gradient(180deg,var(--card),rgba(255,255,255,0.02)); padding:12px;border-radius:10px; margin-top:12px; box-shadow: 0 6px 18px rgba(0,0,0,0.6)}
+.controls label{display:block;font-size:13px;color:var(--muted); margin-top:8px}
+select, input[type="range"]{width:100%; padding:8px; border-radius:8px; background:var(--glass); color:#fff; border:1px solid rgba(255,255,255,0.04)}
+input[type="range"]{height:36px}
+
+/* Buttons */
+button{padding:10px 12px;border-radius:8px;border:none;font-weight:600;cursor:pointer}
+button.primary{background:linear-gradient(90deg,var(--gold), #ffd86b); color:#111}
+button.ghost{background:transparent;color:var(--muted); border:1px dashed rgba(255,255,255,0.03); margin-top:10px}
+button#pauseStoryBtn{margin-left:8px;background:rgba(255,255,255,0.04); color:var(--muted)}
+
+/* small rows */
+.row{display:flex; gap:8px; margin-top:10px}
+.toggle-row{display:flex; flex-direction:column; gap:6px; margin-top:8px}
+.muted{color:var(--muted); font-size:13px; margin-top:8px}
+
+/* Stage card */
+#stageCard{min-height:88px; display:flex; flex-direction:column; justify-content:center}
+#stageCard h3{margin:0;color:var(--gold); font-size:15px}
+#stageCard p{margin:6px 0 0 0; color:var(--muted); font-size:13px}
+
+/* Legend */
+.legend{margin-top:12px}
+.legend-items{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:8px}
+.legend-dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;box-shadow:0 2px 6px rgba(0,0,0,0.4)}
+.legend-dot.red{background:#e53935}
+.legend-dot.gold{background:var(--gold)}
+.legend-dot.green{background:#43a047}
+
+/* Footer */
+.footer{margin-top:auto; font-size:12px; color:var(--muted); text-align:center}
+
+/* Leaflet popups: museum parchment look */
+.leaflet-popup-content-wrapper{background:linear-gradient(180deg,#111 0%, #151515 100%); color:#eee; border-radius:10px; border:2px solid rgba(212,175,55,0.12)}
+.leaflet-popup-content{font-size:13px; color:#eee; padding:12px; line-height:1.4}
+.leaflet-popup-tip{background:#151515}
+
+/* Flow line styling (class applied to polyline via SVG attr) */
+.glow-line { filter: drop-shadow(0 0 8px rgba(212,175,55,0.18)); }
+
+/* Responsiveness */
+@media (max-width:900px){
+  #sidebar{display:none}
+  #mapwrap{flex:1}
+}

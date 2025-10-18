@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bantu Migration — Museum Exhibit</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="brand">
+        <h1>The Bantu Migration</h1>
+        <p class="tag">An interactive museum-style exhibit</p>
+      </div>
+
+      <div class="controls card">
+        <label for="origin">Origin (A)</label>
+        <select id="origin"><option value="">— choose —</option></select>
+
+        <label for="destination">Destination (B)</label>
+        <select id="destination"><option value="">— choose —</option></select>
+
+        <div class="row">
+          <button id="zoomBtn" class="primary">🔎 Zoom to pair</button>
+          <button id="calcBtn">📏 Distance</button>
+        </div>
+
+        <div id="distanceBox" class="muted"></div>
+
+        <hr/>
+
+        <div class="row">
+          <button id="storyBtn" class="primary">▶ Follow the Journey</button>
+          <button id="pauseStoryBtn">⏸ Pause</button>
+        </div>
+
+        <div class="toggle-row">
+          <label><input type="checkbox" id="routeToggle" checked> Migration Route</label>
+          <label><input type="checkbox" id="influenceToggle" checked> Cultural Influence</label>
+        </div>
+
+        <label for="timeline" class="muted">Timeline (phase)</label>
+        <input id="timeline" type="range" min="1" max="7" value="7" />
+
+        <div id="stageCard" class="card info"></div>
+
+        <button id="resetBtn" class="ghost">Reset view</button>
+      </div>
+
+      <div class="footer muted">
+        <small>Designed as an interactive exhibit — no audio included.</small>
+      </div>
+    </aside>
+
+    <main id="mapwrap">
+      <div id="map"></div>
+    </main>
+  </div>
+
+  <!-- Leaflet & AntPath -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-ant-path/dist/leaflet-ant-path.min.js"></script>
+
+  <!-- App script -->
+  <script src="script.js"></script>
+</body>
+</html>
